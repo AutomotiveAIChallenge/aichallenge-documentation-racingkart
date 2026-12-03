@@ -1,3 +1,7 @@
+# Pin node: nodeenv cannot parse the "latest" alpha version (27.0.0-alpha) and fails.
+default_language_version:
+  node: 20.20.2
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.4.0
