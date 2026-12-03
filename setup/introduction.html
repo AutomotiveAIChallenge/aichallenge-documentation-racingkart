@@ -2657,6 +2657,15 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="s2">"https://raw.githubusercontent.com/AutomotiveAIChallenge/aichallenge-racingkart/main/setup.bash"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </code></pre></div>
 <div class="admonition tip">
+<p class="admonition-title">DockerがインストールされていないPCの場合</p>
+<p>上記のセットアップスクリプトで、Dockerのインストールと設定が行われます。ただし、Dockerを新規にインストールする場合は、設定の反映に再ログインが必要となり、セットアップが途中で中断します。</p>
+<p>セットアップから初回実行までを中断せずに行いたい場合は、事前に下記コマンドを実行し、同じターミナルで続けて上記のセットアップコマンドを実行してください。なお、別のターミナルでは設定が反映されないためご注意ください。</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>groupadd<span class="w"> </span>-f<span class="w"> </span>docker
+sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+newgrp<span class="w"> </span>docker
+</code></pre></div>
+</div>
+<div class="admonition tip">
 <p class="admonition-title">再度環境構築を行う場合</p>
 <p>リポジトリを取得済みの場合は、リポジトリ内のスクリプトを直接実行できます。</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/aichallenge-racingkart
