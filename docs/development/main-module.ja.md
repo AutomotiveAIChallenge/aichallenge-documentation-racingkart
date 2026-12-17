@@ -15,11 +15,17 @@
 
 本大会は、シミュレータ環境（AWSIM）上で実装したコードをそのまま実機で動かすSim to Realを特徴としています。そのため、AWSIMと実機で共通のインターフェイスを用いています。Autoware側では決められたインターフェイスのトピックを受信・送信するような実装をすればよく、AWSIMと実機の差分を意識する必要はありません。
 
-入力・出力のROSトピックさえ合っていればAutowareを自由にカスタマイズしていただけます。ただし、変更可能な範囲は`aichallenge_submit`フォルダ内に限ります。
+入力・出力のROSトピックさえ合っていればAutowareを自由にカスタマイズしていただけます。入力・出力のトピックは[参加者の提出物の入出力](../specifications/interface.ja.md#participant-io)を参照してください。ただし、変更可能な範囲は`aichallenge_submit`フォルダ内に限ります。
 
-インターフェイスと主要なコンポーネントの図を以下に示します。Sim to Real SW部門では、車両インターフェイスから取得できる情報とGNSSセンサー、IMUセンサー、V2X情報を用いて、自己位置推定や経路計画などを行い、制御信号であるcontrol_cmdトピックを出力します。PlanningやControlに相当する処理を追加・改善することが参加者の主な開発対象となります。
+インターフェイスと主要なコンポーネントの図を、部門ごとに以下に示します。
+
+### Sim to Real SW部門
+
+Sim to Real SW部門では、車両インターフェイスから取得できる情報とGNSSセンサー、IMUセンサー、V2X情報を用いて、自己位置推定や経路計画などを行い、制御信号であるcontrol_cmdトピックを出力します。PlanningやControlに相当する処理を追加・改善することが参加者の主な開発対象となります。
 
 ![component](./images/architecture/component.png)
+
+### End to End AI部門
 
 End to End AI部門では以下のように、LiDARセンサーとCameraセンサーを用いて制御信号であるcontrol_cmdトピックを出力することが期待されています。図の「E2E Model」のような単一モデルで実装することが望ましいですが、処理を分離したり、一部にロジックを入れたりすることは許容されます。また、本部門ではGNSSセンサー情報などを使うことは出来ませんが、RViz表示等のために関連するノード・トピックが残っています。使用可能なセンサー情報については大会のルールをご確認ください。なお、利用できないセンサー情報から生成されるトピックも使用禁止です。
 
@@ -33,6 +39,12 @@ End to End AI部門では以下のように、LiDARセンサーとCameraセン�
 
 ![node_diagram](./images/architecture/node_diagram.png)
 
+## 運転モードの切り替え（手動走行・自動走行）
+
+ゲームコントローラやキーボードによる手動走行を行うために、手動コントローラ（`manual_controller`）と運転モードセレクタ（`control_mode_selector`）というノードが用意されています。手動コントローラは、ゲームコントローラやキーボードの入力から手動走行の指令を作ります。運転モードセレクタは、運転モードに応じて、自動走行の指令と手動走行の指令のどちらを車両に送るかを切り替えます。これらのノードは常に起動しているので、走行中にいつでも手動走行と自動走行を切り替えられます。操作方法は[手動走行の方法](manual-driving.ja.md)を参照してください。
+
+これらのノード（ノード構成図の緑のノード: `joy`、`manual_controller`、`control_mode_selector`）は運営から提供されるノードのため、参加者は変更できません。
+
 ## 制御モードの切り替え
 
 `reference.launch.xml`の`control_method`引数を変更することで、制御モードを切り替えられます。
@@ -42,7 +54,8 @@ End to End AI部門では以下のように、LiDARセンサーとCameraセン�
 - `tiny_lidar_net`: TinyLiDARNetによるEnd-to-End制御
 - `pilot_net`: PilotNetによるEnd-to-End制御
 - `rl_train`: 強化学習の学習用モード
-- `joycon`: 手動テレオペ操作
+
+どの制御方式も、制御指令を `/control/control_mode_selector/auto/control_cmd` に出します。これを運営が用意した運転モードセレクタ（`control_mode_selector`）が受け、運転モードが自動のときに `/control/command/control_cmd` として車両に送ります。
 
 ## パッケージ一覧
 

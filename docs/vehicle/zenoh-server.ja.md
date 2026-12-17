@@ -1,5 +1,8 @@
 # Zenoh 中継サーバー
 
+!!! note "運営向け手順書"
+    このページは運営向けの手順書です。
+
 遠隔 PC と車両 ECU の Zenoh bridge は、EC2 上の中継 router（`zenohd`）に mTLS で接続します。このページは、その中継サーバーを立てる手順です。遠隔 PC 側の手順は[遠隔操作](remote.ja.md)、ECU 側は[ECU の初期構築](ecu-setup.ja.md)を参照してください。
 
 ```text

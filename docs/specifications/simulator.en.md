@@ -19,6 +19,8 @@ Use `result-details.json` for the driving log for replay. Also, replay supports 
 
 ## Keyboard Operation
 
+The driving keys (accel, brake, steering and gear) work in the manual mode of AWSIM itself, which is switched with the A/M button at the top left of the AWSIM screen. This manual mode is different from the manual driving on the Autoware side (with a game controller or a keyboard, through the control mode selector). See [Manual Driving](../development/manual-driving.en.md) for manual driving on the Autoware side.
+
 | Operation          | Key               |
 | ------------------ | ----------------- |
 | Quit               | Esc               |
