@@ -21,7 +21,6 @@ AIチャレンジではオープンソースソフトウェアを駆使してい
     - `pure_pursuit`：Pure Pursuitベースの制御
     - `tiny_lidar_net`：TinyLiDARNetによるEnd-to-End制御（LiDAR 750点から加速度と操舵角を直接出力）
     - `pilot_net`：PilotNetによるEnd-to-End制御
-    - `joycon`：手動テレオペ操作
 
     例えば、End-to-End制御を試すには、`reference.launch.xml`内の`control_method`の`default`値を`pilot_net`に変更して[実行](development-guide.ja.md)してください。
 

@@ -1,5 +1,49 @@
 # インターフェース
 
+## 参加者の提出物の入出力 { #participant-io }
+
+参加者の提出物（`aichallenge_submit`）から見た、主な入力と出力です。提出物の中のノードどうしでやり取りするトピックは、ここに挙げていないものも自由に使えます。
+
+### 入力
+
+| トピック | 型 | 送り元 |
+| -------- | -- | ------ |
+| `/sensing/imu/imu_raw` | `sensor_msgs/msg/Imu` | AWSIM・車両 |
+| `/sensing/gnss/nav_sat_fix` | `sensor_msgs/msg/NavSatFix` | AWSIM・車両 |
+| `/sensing/lidar/scan` | `sensor_msgs/msg/LaserScan` | AWSIM・車両 |
+| `/sensing/camera/image_raw` | `sensor_msgs/msg/Image` | AWSIM・車両 |
+| `/vehicle/status/velocity_status` | `autoware_auto_vehicle_msgs/msg/VelocityReport` | AWSIM・車両 |
+| `/vehicle/status/steering_status` | `autoware_auto_vehicle_msgs/msg/SteeringReport` | AWSIM・車両 |
+| `/vehicle/status/gear_status` | `autoware_auto_vehicle_msgs/msg/GearReport` | AWSIM・車両 |
+| `/control/control_mode_selector/control_mode` | `autoware_auto_vehicle_msgs/msg/ControlModeReport` | 運転モードセレクタ（現在の運転モード） |
+| `/localization/kinematic_state` | `nav_msgs/msg/Odometry` | `ekf_localizer`（※） |
+| `/localization/acceleration` | `geometry_msgs/msg/AccelWithCovarianceStamped` | `twist2accel`（※） |
+| `/tf`、`/tf_static` | `tf2_msgs/msg/TFMessage` | `robot_state_publisher` など（※） |
+
+- ※ Autoware 標準のノードです。ソースは `aichallenge_submit` にはありませんが、Autoware のイメージに含まれているパッケージを、提出物の `reference.launch.xml` が起動しています。提出物の一部として使用できます。主なトピックだけを挙げています。
+- 使用できるセンサは部門によって異なります。利用できないセンサの情報から作られたトピックも使用禁止です。たとえば `/localization/kinematic_state` は GNSS から作られるので、GNSS を使えない部門では使えません。大会のルールを確認してください。
+
+### 出力
+
+| トピック | 型 | 送り先 |
+| -------- | -- | ------ |
+| `/control/control_mode_selector/auto/control_cmd` | `autoware_auto_control_msgs/msg/AckermannControlCommand` | 運転モードセレクタ。運転モードに応じて車両に送られます |
+| `/control/control_mode_selector/auto/gear_cmd` | `autoware_auto_vehicle_msgs/msg/GearCommand` | 運転モードセレクタ。運転モードに応じて、車両が止まっているときだけ車両に送られます |
+
+- **`/control/command/control_cmd` と `/control/command/gear_cmd` には直接 publish しないでください。** これらは運転モードセレクタの出力です。直接 publish すると、手動走行に切り替えたときに自動と手動の指令が混ざります（[運転モードセレクタ](#control-mode-selector)）。
+- **運転モードの切り替えに関わるトピックにも publish しないでください。** 運転モードの切り替えは、ゲームコントローラまたはキーボードで行います（[手動走行の方法](../development/manual-driving.ja.md)）。運転モードは手動走行の記録に使われるので、`/control/control_mode_selector/control_mode_request`（切り替えの要求）と `/control/control_mode_selector/control_mode`（現在の運転モード）に、参加者のノードから publish することは禁止です。`/control/control_mode_selector/manual/control_cmd` と `/control/control_mode_selector/manual/gear_cmd`（手動走行の指令）も同様です。
+- 運転モードセレクタの自動側の入力は 1 つです。複数の制御ノードを併用する場合は、提出物の中で 1 つにまとめてから publish してください。
+- 実車では、提出物の `reference.launch.xml` が起動する `raw_vehicle_cmd_converter` が、運転モードセレクタの出力を車両の指令に変換します。手動走行の指令もこのノードを通ります。launch を書き換えるときも、このノードは起動したままにしてください。
+
+### 以前の大会からの変更
+
+運転モードセレクタの導入により、制御指令とギア指令の出力先が変わりました。以前の出力先に publish している場合は、書き換えてください。
+
+| 指令 | 以前 | 現在 |
+| ---- | ---- | ---- |
+| 制御指令 | `/control/command/control_cmd` | `/control/control_mode_selector/auto/control_cmd` |
+| ギア指令 | `/control/command/gear_cmd` | `/control/control_mode_selector/auto/gear_cmd` |
+
 ## ドメインID名前空間
 
 本大会ではマルチ車両対応のため、ROS 2のドメインID機能を使用してトピックの名前空間を分離しています。
@@ -49,6 +93,49 @@ sequenceDiagram
 | Publisher    | `/vehicle/status/steering_status`    | `autoware_auto_vehicle_msgs/msg/SteeringReport`          |
 | Subscription | `/control/command/gear_cmd`          | `autoware_auto_vehicle_msgs/msg/GearCommand`             |
 | Publisher    | `/vehicle/status/gear_status`        | `autoware_auto_vehicle_msgs/msg/GearReport`              |
+
+### 運転モードセレクタ（手動走行と自動走行の切り替え） { #control-mode-selector }
+
+AWSIM と実車が受ける `/control/command/control_cmd` と `/control/command/gear_cmd` は、運営が用意した運転モードセレクタ（`control_mode_selector`）が出します。運転モードセレクタは、自動走行の指令と手動走行の指令のどちらを車両に送るかを、運転モードに応じて切り替えます。シミュレーションと実車で同じ仕組みです。
+
+```mermaid
+flowchart LR
+    CTRL["参加者の制御ノード<br/>（mpc など）"] -->|"/control/control_mode_selector/auto/control_cmd<br/>/control/control_mode_selector/auto/gear_cmd"| SEL["control_mode_selector"]
+    JOY["ゲームコントローラ / キーボード"] --> MAN["manual_controller"]
+    MAN -->|"/control/control_mode_selector/manual/control_cmd<br/>/control/control_mode_selector/manual/gear_cmd<br/>/control/control_mode_selector/control_mode_request"| SEL
+    SEL -->|"/control/command/control_cmd<br/>/control/command/gear_cmd"| VEH["AWSIM / 実車"]
+    SEL -->|"/control/control_mode_selector/control_mode"| MODE["RViz・記録"]
+```
+
+**参加者の制御ノードは、`/control/control_mode_selector/auto/control_cmd` に publish してください。** `/control/command/control_cmd` に直接 publish すると、手動走行に切り替えたときに自動と手動の指令が混ざります。サンプルの制御ノード（mpc、pure_pursuit、tiny_lidar_net、pilot_net）は、`aichallenge_submit_launch/launch/control/*.launch.xml` の remap で `auto` に出しています。運転モードセレクタは、`/control/command/control_cmd` に自分以外の publisher が居ると、`COMMAND CONFLICT:` で始まる警告ログを 1 秒おきに出します。
+
+| 運転モード | 操舵 | 加減速 | ギア |
+| ---------- | ---- | ------ | ---- |
+| 自動（`AUTONOMOUS`） | 自動 | 自動 | 自動 |
+| ステアのみ自動（`AUTONOMOUS_STEER_ONLY`） | 自動 | 手動 | 手動 |
+| 手動（`MANUAL`） | 手動 | 手動 | 手動 |
+
+表は、車両に送られる指令がどちらから来るかを表します。「自動」は参加者の制御ノード、「手動」はゲームコントローラやキーボードによる手動走行です。
+
+- 運転モードの切り替えは、ゲームコントローラまたはキーボードで行います（[手動走行の方法](../development/manual-driving.ja.md)）。参加者のノードから切り替えることは禁止です。
+- 起動時の運転モードは、シミュレーションでは自動、実車では手動です。
+- ギア指令は、車両が止まっているとき（車速の絶対値が 0.5 m/s 未満）だけ車両に送られます。動いているあいだのギア指令は捨てられ、止まったあとにも反映されません。
+- 運転モードは `/control/control_mode_selector/control_mode` に 20 Hz で出ます。RViz の速度表示の下にも表示されます。
+
+| Interface    | Name                                          | Type                                                     |
+| ------------ | --------------------------------------------- | -------------------------------------------------------- |
+| Subscription | `/control/control_mode_selector/auto/control_cmd` | `autoware_auto_control_msgs/msg/AckermannControlCommand` |
+| Subscription | `/control/control_mode_selector/auto/gear_cmd` | `autoware_auto_vehicle_msgs/msg/GearCommand`             |
+| Subscription | `/control/control_mode_selector/manual/control_cmd`    | `autoware_auto_control_msgs/msg/AckermannControlCommand` |
+| Subscription | `/control/control_mode_selector/manual/gear_cmd`       | `autoware_auto_vehicle_msgs/msg/GearCommand`             |
+| Subscription | `/control/control_mode_selector/control_mode_request`  | `autoware_auto_vehicle_msgs/msg/ControlModeReport`       |
+| Publisher    | `/control/control_mode_selector/control_mode`          | `autoware_auto_vehicle_msgs/msg/ControlModeReport`       |
+| Publisher    | `/control/command/control_cmd`                | `autoware_auto_control_msgs/msg/AckermannControlCommand` |
+| Publisher    | `/control/command/gear_cmd`                   | `autoware_auto_vehicle_msgs/msg/GearCommand`             |
+
+ゲームコントローラやキーボードでの操作方法は[手動走行の方法](../development/manual-driving.ja.md)を参照してください。
+
+詳細は、リポジトリの [docs/spec/control-mode-selector.md](https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md) を参照してください。
 
 ### センサ
 

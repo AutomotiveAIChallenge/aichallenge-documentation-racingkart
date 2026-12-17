@@ -145,7 +145,7 @@ flowchart LR
 
     subgraph NODE["ROS 2 ノード: AWSIMEnvNode（ROS_DOMAIN_ID=1）"]
         direction TB
-        PUB["publish<br/>/control/command/control_cmd"]
+        PUB["publish<br/>/control/control_mode_selector/auto/control_cmd<br/>（運転モードセレクタ経由で AWSIM へ）"]
         SUB["subscribe<br/>/sensing/camera/image_raw<br/>/vehicle/status/velocity_status<br/>/awsim/status ・ /awsim/state"]
         RST["publish（reset 時のみ）<br/>/awsim/reset<br/>/awsim/control_mode_request_topic"]
     end

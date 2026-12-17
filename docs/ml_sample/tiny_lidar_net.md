@@ -54,24 +54,12 @@ TinyLidarNetではLiDAR情報しか使いませんが、Cameraも有効にする
 `aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/reference.launch.xml` の `control_method` を書き換えます。どのような方法で学習データを収集するかでお選びください。
 
 - `mpc` : MPC制御アルゴリズムによる走行データを取得する場合。とりあえずのデータ取得を行う場合に便利です (mpcを使用してデータ取得する場合は、AWSIMのIMUとGNSSは有効にしてください)
-- `joycon` : ジョイコンあるいはキーボードによって、自分で手動操作した走行データを取得する場合（キーボード操作の場合も `joycon` を選びます）
 
-`joycon` の場合には、さらに `aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/control/joycon.launch.xml` の `input_source` を使用する入力デバイスに応じて書き換えます。
+自分で手動操作した走行データを取得する場合も、`control_method` は変更しません（`mpc` のままで構いません）。手動走行は `control_method` によらず、走行中にいつでも切り替えられます。手動走行に切り替えると、車両に送られる `/control/command/control_cmd` は手動操作の指令になり、それが記録されます。
 
-- `joy` : ジョイコンを使用する場合
-- `keyboard` : キーボードを使用する場合
-- `keyboard_x11` : キーボードを使用する場合（`keyboard` でうまく行かない場合お試しください）
+### 手動走行の準備
 
-!!! tip "手動操作（ジョイコン／キーボード）"
-    | 操作 | ジョイコン | キーボード |
-    |---|---|---|
-    | ステアリング | axes[0] (左スティック横) | a / d |
-    | アクセル | axes[1] (左スティック縦) | w / s |
-    | DRIVE(前進)ギア | button[5] (R1ボタン) | 1 |
-    | REVERSE(後進)ギア | button[4] (L1ボタン) | 2 |
-    | turbo boost | button[8] | b |
-
-    注意：ジョイコンの場合は、button[3] (□ボタン)を押しながら、上記操作を行ってください
+手動で走らせる場合は、[手動走行の方法](../development/manual-driving.ja.md)を参照して、使う入力デバイス（ゲームコントローラまたはキーボード）を選んでおきます。
 
 ### rosbagを保存する
 
@@ -95,7 +83,7 @@ export ROS_DOMAIN_ID=1
 
 ### Autowareを起動して走行する
 
-上記作業と並行して、新規ターミナルを開き、 `make dev` コマンドによってAutowareとAWSIMを起動して走行開始します。必要に応じてキーボード操作などで車両を走らせます。
+上記作業と並行して、新規ターミナルを開き、 `make dev` コマンドによってAutowareとAWSIMを起動して走行開始します。手動で走らせる場合は、A ボタン（キーボードでは z）で手動に切り替えてから操作します（[手動走行の方法](../development/manual-driving.ja.md#controls)）。
 
 ```bash
 make dev
