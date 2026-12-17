@@ -31,7 +31,7 @@ The main inputs and outputs, seen from the participant submission (`aichallenge_
 | `/control/control_mode_selector/auto/gear_cmd` | `autoware_auto_vehicle_msgs/msg/GearCommand` | Control mode selector. Sent to the vehicle depending on the driving mode, only while the vehicle is stopped |
 
 - **Do not publish directly to `/control/command/control_cmd` or `/control/command/gear_cmd`.** They are the outputs of the control mode selector. Publishing to them directly mixes autonomous and manual commands when switching to manual driving ([control mode selector](#control-mode-selector)).
-- **Do not publish to the topics used to switch the driving mode either.** The driving mode is switched with the game controller or the keyboard. Because the driving mode is used to record manual driving, participant nodes must not publish to `/control/control_mode_selector/control_mode_request` (switching request) or `/control/control_mode_selector/control_mode` (current driving mode). The same applies to `/control/control_mode_selector/manual/control_cmd` and `/control/control_mode_selector/manual/gear_cmd` (manual driving commands).
+- **Do not publish to the topics used to switch the driving mode either.** The driving mode is switched with the game controller or the keyboard ([Manual Driving](../development/manual-driving.en.md)). Because the driving mode is used to record manual driving, participant nodes must not publish to `/control/control_mode_selector/control_mode_request` (switching request) or `/control/control_mode_selector/control_mode` (current driving mode). The same applies to `/control/control_mode_selector/manual/control_cmd` and `/control/control_mode_selector/manual/gear_cmd` (manual driving commands).
 - The control mode selector has one autonomous input. When several control nodes are used together, merge their commands into one inside the submission before publishing.
 - On the real vehicle, `raw_vehicle_cmd_converter`, started by `reference.launch.xml` of the submission, converts the output of the control mode selector into vehicle commands. Manual driving commands also go through this node. Keep this node running when you rewrite the launch files.
 
@@ -86,7 +86,7 @@ flowchart LR
 
 The table shows where the commands sent to the vehicle come from. "Autonomous" is the participant control node, and "Manual" is manual driving with the game controller or the keyboard.
 
-- The driving mode is switched with the game controller or the keyboard. Switching it from participant nodes is prohibited.
+- The driving mode is switched with the game controller or the keyboard ([Manual Driving](../development/manual-driving.en.md)). Switching it from participant nodes is prohibited.
 - The initial driving mode is autonomous in the simulation and manual on the real vehicle.
 - Gear commands are sent to the vehicle only while it is stopped (absolute speed below 0.5 m/s). Gear commands received while moving are dropped and not applied after the vehicle stops.
 - The driving mode is published on `/control/control_mode_selector/control_mode` at 20 Hz, and shown in RViz below the speed display.
@@ -101,6 +101,8 @@ The table shows where the commands sent to the vehicle come from. "Autonomous" i
 | Publisher    | `/control/control_mode_selector/control_mode`         | `autoware_auto_vehicle_msgs/msg/ControlModeReport`       |
 | Publisher    | `/control/command/control_cmd`                        | `autoware_auto_control_msgs/msg/AckermannControlCommand` |
 | Publisher    | `/control/command/gear_cmd`                           | `autoware_auto_vehicle_msgs/msg/GearCommand`             |
+
+See [Manual Driving](../development/manual-driving.en.md) for how to operate the game controller and the keyboard.
 
 See [docs/spec/control-mode-selector.md](https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md) in the repository for details.
 

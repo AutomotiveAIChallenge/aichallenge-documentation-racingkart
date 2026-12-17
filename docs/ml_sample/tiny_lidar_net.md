@@ -49,11 +49,9 @@ TinyLidarNetではLiDAR情報しか使いませんが、Cameraも有効にする
 
 なお、データ取得ではターミナルを2つ使います。1つは車両を走らせる走行用（`make dev`）、もう1つは走行データを記録する記録用（`make autoware-bash` から `record_data.bash` を実行）です。
 
-### `control_method` を変更する
+### `control_method` を確認する
 
-`aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/reference.launch.xml` の `control_method` を書き換えます。どのような方法で学習データを収集するかでお選びください。
-
-- `mpc` : MPC制御アルゴリズムによる走行データを取得する場合。とりあえずのデータ取得を行う場合に便利です (mpcを使用してデータ取得する場合は、AWSIMのIMUとGNSSは有効にしてください)
+`aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/reference.launch.xml` の `control_method` が `mpc`（既定）になっていることを確認します。MPC制御アルゴリズムで走らせた走行データを取得でき、とりあえずのデータ取得を行う場合に便利です（mpcを使用してデータ取得する場合は、AWSIMのIMUとGNSSは有効にしてください）。
 
 自分で手動操作した走行データを取得する場合も、`control_method` は変更しません（`mpc` のままで構いません）。手動走行は `control_method` によらず、走行中にいつでも切り替えられます。手動走行に切り替えると、車両に送られる `/control/command/control_cmd` は手動操作の指令になり、それが記録されます。
 
