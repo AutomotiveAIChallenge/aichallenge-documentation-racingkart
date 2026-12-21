@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual Driving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -1647,6 +1675,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#participant-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs and outputs of the participant submission
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inputs and outputs of the participant submission">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-from-previous-competitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes from previous competitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#list" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1655,7 +1733,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="List">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-mode-selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control mode selector (switching between manual and autonomous driving)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control mode selector (switching between manual and autonomous driving)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2664,6 +2753,56 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#participant-io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs and outputs of the participant submission
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inputs and outputs of the participant submission">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-from-previous-competitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes from previous competitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#list" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2672,7 +2811,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="List">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-mode-selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control mode selector (switching between manual and autonomous driving)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control mode selector (switching between manual and autonomous driving)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2892,6 +3042,130 @@
 
 
 <h1 id="interface">Interface</h1>
+<h2 id="participant-io">Inputs and outputs of the participant submission</h2>
+<p>The main inputs and outputs, seen from the participant submission (<code>aichallenge_submit</code>). Topics exchanged between nodes inside the submission can be used freely, including those not listed here.</p>
+<h3 id="inputs">Inputs</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/sensing/imu/imu_raw</code></td>
+<td><code>sensor_msgs/msg/Imu</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/sensing/gnss/nav_sat_fix</code></td>
+<td><code>sensor_msgs/msg/NavSatFix</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/sensing/lidar/scan</code></td>
+<td><code>sensor_msgs/msg/LaserScan</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/sensing/camera/image_raw</code></td>
+<td><code>sensor_msgs/msg/Image</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/vehicle/status/velocity_status</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/VelocityReport</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/vehicle/status/steering_status</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/SteeringReport</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/vehicle/status/gear_status</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/GearReport</code></td>
+<td>AWSIM / vehicle</td>
+</tr>
+<tr>
+<td><code>/control/control_mode_selector/control_mode</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/ControlModeReport</code></td>
+<td>Control mode selector (current driving mode)</td>
+</tr>
+<tr>
+<td><code>/localization/kinematic_state</code></td>
+<td><code>nav_msgs/msg/Odometry</code></td>
+<td><code>ekf_localizer</code> (*)</td>
+</tr>
+<tr>
+<td><code>/localization/acceleration</code></td>
+<td><code>geometry_msgs/msg/AccelWithCovarianceStamped</code></td>
+<td><code>twist2accel</code> (*)</td>
+</tr>
+<tr>
+<td><code>/tf</code>, <code>/tf_static</code></td>
+<td><code>tf2_msgs/msg/TFMessage</code></td>
+<td><code>robot_state_publisher</code> and others (*)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>(*) Standard Autoware nodes. Their source is not in <code>aichallenge_submit</code>: the packages are included in the Autoware image and are started by <code>reference.launch.xml</code> of the submission. They can be used as part of the submission. Only the main topics are listed.</li>
+<li>The sensors that can be used depend on the class. Topics made from the data of a sensor that cannot be used are also prohibited. For example, <code>/localization/kinematic_state</code> is made from GNSS, so it cannot be used in a class where GNSS is not allowed. Check the competition rules.</li>
+</ul>
+<h3 id="outputs">Outputs</h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Type</th>
+<th>Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/control/control_mode_selector/auto/control_cmd</code></td>
+<td><code>autoware_auto_control_msgs/msg/AckermannControlCommand</code></td>
+<td>Control mode selector. Sent to the vehicle depending on the driving mode</td>
+</tr>
+<tr>
+<td><code>/control/control_mode_selector/auto/gear_cmd</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/GearCommand</code></td>
+<td>Control mode selector. Sent to the vehicle depending on the driving mode, only while the vehicle is stopped</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Do not publish directly to <code>/control/command/control_cmd</code> or <code>/control/command/gear_cmd</code>.</strong> They are the outputs of the control mode selector. Publishing to them directly mixes autonomous and manual commands when switching to manual driving (<a href="#control-mode-selector">control mode selector</a>).</li>
+<li><strong>Do not publish to the topics used to switch the driving mode either.</strong> The driving mode is switched with the game controller or the keyboard (<a href="../development/manual-driving.html">Manual Driving</a>). Because the driving mode is used to record manual driving, participant nodes must not publish to <code>/control/control_mode_selector/control_mode_request</code> (switching request) or <code>/control/control_mode_selector/control_mode</code> (current driving mode). The same applies to <code>/control/control_mode_selector/manual/control_cmd</code> and <code>/control/control_mode_selector/manual/gear_cmd</code> (manual driving commands).</li>
+<li>The control mode selector has one autonomous input. When several control nodes are used together, merge their commands into one inside the submission before publishing.</li>
+<li>On the real vehicle, <code>raw_vehicle_cmd_converter</code>, started by <code>reference.launch.xml</code> of the submission, converts the output of the control mode selector into vehicle commands. Manual driving commands also go through this node. Keep this node running when you rewrite the launch files.</li>
+</ul>
+<h3 id="changes-from-previous-competitions">Changes from previous competitions</h3>
+<p>With the introduction of the control mode selector, the output topics of the control command and the gear command have changed. If you publish to the previous topics, update them.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Previous</th>
+<th>Current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control command</td>
+<td><code>/control/command/control_cmd</code></td>
+<td><code>/control/control_mode_selector/auto/control_cmd</code></td>
+</tr>
+<tr>
+<td>Gear command</td>
+<td><code>/control/command/gear_cmd</code></td>
+<td><code>/control/control_mode_selector/auto/gear_cmd</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="list">List</h2>
 <table>
 <thead>
@@ -2974,6 +3248,105 @@
 </tr>
 </tbody>
 </table>
+<h2 id="control-mode-selector">Control mode selector (switching between manual and autonomous driving)</h2>
+<p><code>/control/command/control_cmd</code> and <code>/control/command/gear_cmd</code>, which AWSIM and the real vehicle receive, are published by the control mode selector (<code>control_mode_selector</code>) provided by the organizers. Depending on the driving mode, it switches whether the autonomous commands or the manual driving commands are sent to the vehicle. The same mechanism is used in the simulation and on the real vehicle.</p>
+<pre class="mermaid"><code>flowchart LR
+    CTRL["Participant control node&lt;br/&gt;(mpc etc.)"] --&gt;|"/control/control_mode_selector/auto/control_cmd&lt;br/&gt;/control/control_mode_selector/auto/gear_cmd"| SEL["control_mode_selector"]
+    JOY["Game controller / keyboard"] --&gt; MAN["manual_controller"]
+    MAN --&gt;|"/control/control_mode_selector/manual/control_cmd&lt;br/&gt;/control/control_mode_selector/manual/gear_cmd&lt;br/&gt;/control/control_mode_selector/control_mode_request"| SEL
+    SEL --&gt;|"/control/command/control_cmd&lt;br/&gt;/control/command/gear_cmd"| VEH["AWSIM / vehicle"]
+    SEL --&gt;|"/control/control_mode_selector/control_mode"| MODE["RViz / recording"]</code></pre>
+<p><strong>Participant control nodes must publish to <code>/control/control_mode_selector/auto/control_cmd</code>.</strong> Publishing directly to <code>/control/command/control_cmd</code> mixes autonomous and manual commands when switching to manual driving. The sample control nodes (mpc, pure_pursuit, tiny_lidar_net, pilot_net) are remapped to <code>auto</code> in <code>aichallenge_submit_launch/launch/control/*.launch.xml</code>. When another publisher exists on <code>/control/command/control_cmd</code>, the control mode selector prints a warning starting with <code>COMMAND CONFLICT:</code> every second.</p>
+<table>
+<thead>
+<tr>
+<th>Driving mode</th>
+<th>Steering</th>
+<th>Acceleration</th>
+<th>Gear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autonomous (<code>AUTONOMOUS</code>)</td>
+<td>Autonomous</td>
+<td>Autonomous</td>
+<td>Autonomous</td>
+</tr>
+<tr>
+<td>Steer-only autonomous (<code>AUTONOMOUS_STEER_ONLY</code>)</td>
+<td>Autonomous</td>
+<td>Manual</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td>Manual (<code>MANUAL</code>)</td>
+<td>Manual</td>
+<td>Manual</td>
+<td>Manual</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows where the commands sent to the vehicle come from. "Autonomous" is the participant control node, and "Manual" is manual driving with the game controller or the keyboard.</p>
+<ul>
+<li>The driving mode is switched with the game controller or the keyboard (<a href="../development/manual-driving.html">Manual Driving</a>). Switching it from participant nodes is prohibited.</li>
+<li>The initial driving mode is autonomous in the simulation and manual on the real vehicle.</li>
+<li>Gear commands are sent to the vehicle only while it is stopped (absolute speed below 0.5 m/s). Gear commands received while moving are dropped and not applied after the vehicle stops.</li>
+<li>The driving mode is published on <code>/control/control_mode_selector/control_mode</code> at 20 Hz, and shown in RViz below the speed display.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subscription</td>
+<td><code>/control/control_mode_selector/auto/control_cmd</code></td>
+<td><code>autoware_auto_control_msgs/msg/AckermannControlCommand</code></td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><code>/control/control_mode_selector/auto/gear_cmd</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/GearCommand</code></td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><code>/control/control_mode_selector/manual/control_cmd</code></td>
+<td><code>autoware_auto_control_msgs/msg/AckermannControlCommand</code></td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><code>/control/control_mode_selector/manual/gear_cmd</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/GearCommand</code></td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td><code>/control/control_mode_selector/control_mode_request</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/ControlModeReport</code></td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td><code>/control/control_mode_selector/control_mode</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/ControlModeReport</code></td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td><code>/control/command/control_cmd</code></td>
+<td><code>autoware_auto_control_msgs/msg/AckermannControlCommand</code></td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td><code>/control/command/gear_cmd</code></td>
+<td><code>autoware_auto_vehicle_msgs/msg/GearCommand</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../development/manual-driving.html">Manual Driving</a> for how to operate the game controller and the keyboard.</p>
+<p>See <a href="https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md">docs/spec/control-mode-selector.md</a> in the repository for details.</p>
 <h3 id="controlcommandcontrol_cmd"><code>/control/command/control_cmd</code></h3>
 <table>
 <thead>

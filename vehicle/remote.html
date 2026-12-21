@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手動走行の方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -3004,7 +3032,12 @@
 
 
 <h1 id="_1">遠隔操作</h1>
+<div class="admonition note">
+<p class="admonition-title">運営向け手順書</p>
+<p>このページは運営による遠隔操作の手順書です。参加者による手動走行の操作は、<a href="../development/manual-driving.html">手動走行の方法</a>を参照してください。ただし、参加者のゲームコントローラの入力（joy のトピック）を車両に送る手順は、このページ（第1部の共通セットアップと、第3部の遠隔 PC 側の手順）を参考にしてください。</p>
+</div>
 <p>走行中の緊急停止や手動走行は、遠隔 PC に接続したゲームコントローラを用いて遠隔操作で行います。</p>
+<p>このページでは、joy のトピック名を <code>/racing_kart/joy</code> として説明します。実際のトピック名は、用途（運営用・参加者用）によって異なります。</p>
 <p>実車両側の起動手順は<a href="run.html">実車両の起動</a>、ECU 自体の初期構築は<a href="ecu-setup.html">ECU の初期構築</a>、遠隔 PC と ECU が接続する EC2 の中継サーバーは<a href="zenoh-server.html">Zenoh 中継サーバー</a>を参照してください。</p>
 <p>遠隔 PC と自動運転車両の間の通信が途絶したとき、またはゲームコントローラが遠隔 PC から抜けたときには、自動運転車両が緊急停止する安全機能が入っています。ただし途絶判定のしきい値は5秒なので、ゲームコントローラが抜けた瞬間に車両が止まるわけではないことに注意してください。</p>
 <p><img alt="遠隔操作 zenoh 構成図" src="images/remote-topology.svg" /></p>

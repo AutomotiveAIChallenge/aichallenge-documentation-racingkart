@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual Driving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -3357,7 +3385,9 @@ make<span class="w"> </span>down
 <h3 id="_6">試合中に許可されている行為</h3>
 <ul>
 <li><strong>自己位置のリセット</strong>：RViz 上で <code>Initial Pose Set</code> をクリックすることで指示できます。</li>
-<li><strong>ros2 コマンドの実行</strong>：<code>make autoware-bash</code> のターミナル内で、自身の <code>ROS_DOMAIN_ID</code> に対して ros2 コマンドを実行できます。<ul>
+<li>
+<p><strong>ros2 コマンドの実行</strong>：<code>make autoware-bash</code> のターミナル内で、自身の <code>ROS_DOMAIN_ID</code> に対して ros2 コマンドを実行できます。</p>
+<ul>
 <li><strong>実行前に、必ず運営スタッフへ宣言してください。</strong></li>
 <li>
 <p>例えば以下のコマンドを発行できます。</p>
@@ -3371,12 +3401,14 @@ ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </s
 <span class="c1"># Slow（減速）</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/awsim/cmd<span class="w"> </span>std_msgs/msg/Float32MultiArray<span class="w"> </span><span class="s2">"{data: [0.0, 1.0]}"</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/awsim/cmd<span class="w"> </span>std_msgs/msg/Float32MultiArray<span class="w"> </span><span class="s2">"{data: [0.0, 0.0]}"</span>
-
-<span class="c1"># ギア切り替え</span>
-ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/control/command/gear_cmd<span class="w"> </span>autoware_auto_vehicle_msgs/msg/GearCommand<span class="w"> </span><span class="s2">"{command: 20}"</span>
-ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/control/command/gear_cmd<span class="w"> </span>autoware_auto_vehicle_msgs/msg/GearCommand<span class="w"> </span><span class="s2">"{command: 2}"</span>
 </code></pre></div>
 </li>
+</ul>
+</li>
+<li>
+<p><strong>ゲームコントローラまたはキーボードによる手動走行</strong>：運転モードを手動に切り替えて、車両を手動で走らせることができます（<a href="../development/manual-driving.ja.md">手動走行の方法</a>）。</p>
+<ul>
+<li><strong>手動走行を行うと、ペナルティが付与されます。</strong></li>
 </ul>
 </li>
 </ul>

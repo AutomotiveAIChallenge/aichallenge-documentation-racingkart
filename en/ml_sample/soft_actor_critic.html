@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual Driving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -3048,7 +3076,7 @@ mv<span class="w"> </span>model.zip<span class="w"> </span>awsim_sac_model.zip
 
     subgraph NODE["ROS 2 ノード: AWSIMEnvNode（ROS_DOMAIN_ID=1）"]
         direction TB
-        PUB["publish&lt;br/&gt;/control/command/control_cmd"]
+        PUB["publish&lt;br/&gt;/control/control_mode_selector/auto/control_cmd&lt;br/&gt;（運転モードセレクタ経由で AWSIM へ）"]
         SUB["subscribe&lt;br/&gt;/sensing/camera/image_raw&lt;br/&gt;/vehicle/status/velocity_status&lt;br/&gt;/awsim/status ・ /awsim/state"]
         RST["publish（reset 時のみ）&lt;br/&gt;/awsim/reset&lt;br/&gt;/awsim/control_mode_request_topic"]
     end

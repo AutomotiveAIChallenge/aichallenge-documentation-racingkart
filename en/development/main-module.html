@@ -16,7 +16,7 @@
         <link rel="prev" href="commands.html">
       
       
-        <link rel="next" href="multiplay.html">
+        <link rel="next" href="manual-driving.html">
       
       
         
@@ -1089,6 +1089,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#switching-the-driving-mode-manual-and-autonomous-driving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching the driving mode (manual and autonomous driving)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workspace-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1103,6 +1114,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual Driving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2637,6 +2676,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#switching-the-driving-mode-manual-and-autonomous-driving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching the driving mode (manual and autonomous driving)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#workspace-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2760,8 +2810,12 @@
 <p>Moreover, while referring to the implementation example of Autoware-Micro, you can try implementation methods slightly different from Autoware's architecture or create and introduce new custom nodes.</p>
 <p>By incorporating your custom nodes, you can improve driving performance and increase your score.</p>
 <p>For example, you can consider the following configuration, implement "Planning" and "Control" separately, or implement a node that handles both "Planning &amp; Control."</p>
-<p>You are free to customize as long as the ROS topics for route input and vehicle interface output match.</p>
+<p>You are free to customize as long as the ROS topics for route input and vehicle interface output match. See <a href="../specifications/interface.html#participant-io">Inputs and outputs of the participant submission</a> for the topics.</p>
 <p><img alt="racing-diagram" src="../../development/images/architecture/racing_simple.png" /></p>
+<h2 id="switching-the-driving-mode-manual-and-autonomous-driving">Switching the driving mode (manual and autonomous driving)</h2>
+<p>For manual driving with a game controller or a keyboard, two nodes are provided: the manual controller (<code>manual_controller</code>) and the control mode selector (<code>control_mode_selector</code>). The manual controller creates manual driving commands from the input of the game controller or the keyboard. The control mode selector switches, depending on the driving mode, whether the autonomous commands or the manual driving commands are sent to the vehicle. These nodes always run, so you can switch between manual and autonomous driving at any time while driving. See <a href="manual-driving.html">Manual Driving</a> for the controls.</p>
+<p>These nodes (<code>joy</code>, <code>manual_controller</code> and <code>control_mode_selector</code>) are provided by the organizers, and participants cannot change them.</p>
+<p>Every control method publishes its commands to <code>/control/control_mode_selector/auto/control_cmd</code>. The control mode selector provided by the organizers receives them and sends them to the vehicle as <code>/control/command/control_cmd</code> when the driving mode is autonomous.</p>
 <h2 id="workspace-structure">Workspace Structure</h2>
 <p>For reference, the workspace structure used in this competition is as follows:</p>
 <p>docker-dev</p>
@@ -2820,13 +2874,13 @@
         
         
           
-          <a href="multiplay.html" class="md-footer__link md-footer__link--next" aria-label="Next: Multiplay (Networked Racing)">
+          <a href="manual-driving.html" class="md-footer__link md-footer__link--next" aria-label="Next: Manual Driving">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Multiplay (Networked Racing)
+                Manual Driving
               </div>
             </div>
             <div class="md-footer__button md-icon">

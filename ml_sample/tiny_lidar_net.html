@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手動走行の方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -2061,7 +2089,18 @@
   <a href="#control_method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        control_method を変更する
+        control_method を確認する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手動走行の準備
       
     </span>
   </a>
@@ -2130,7 +2169,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         アクセル制御の追加
@@ -2169,7 +2208,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         他車両・障害物が存在するシナリオの学習
@@ -2202,7 +2241,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         学習用パラメータの変更例
@@ -2768,7 +2807,18 @@
   <a href="#control_method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        control_method を変更する
+        control_method を確認する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手動走行の準備
       
     </span>
   </a>
@@ -2837,7 +2887,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         アクセル制御の追加
@@ -2876,7 +2926,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         他車両・障害物が存在するシナリオの学習
@@ -2909,7 +2959,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         学習用パラメータの変更例
@@ -3041,58 +3091,11 @@
 <h2 id="step2">Step2. 学習用データの取得</h2>
 <p>学習用データとして、LiDAR (及びカメラ) を有効にした状態で走行したrosbagを保存します。走行は手動走行が望ましいですが、MPCなどの制御アルゴリズムで走行させたデータを使用することもできます。</p>
 <p>なお、データ取得ではターミナルを2つ使います。1つは車両を走らせる走行用（<code>make dev</code>）、もう1つは走行データを記録する記録用（<code>make autoware-bash</code> から <code>record_data.bash</code> を実行）です。</p>
-<h3 id="control_method"><code>control_method</code> を変更する</h3>
-<p><code>aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/reference.launch.xml</code> の <code>control_method</code> を書き換えます。どのような方法で学習データを収集するかでお選びください。</p>
-<ul>
-<li><code>mpc</code> : MPC制御アルゴリズムによる走行データを取得する場合。とりあえずのデータ取得を行う場合に便利です (mpcを使用してデータ取得する場合は、AWSIMのIMUとGNSSは有効にしてください)</li>
-<li><code>joycon</code> : ジョイコンあるいはキーボードによって、自分で手動操作した走行データを取得する場合（キーボード操作の場合も <code>joycon</code> を選びます）</li>
-</ul>
-<p><code>joycon</code> の場合には、さらに <code>aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/control/joycon.launch.xml</code> の <code>input_source</code> を使用する入力デバイスに応じて書き換えます。</p>
-<ul>
-<li><code>joy</code> : ジョイコンを使用する場合</li>
-<li><code>keyboard</code> : キーボードを使用する場合</li>
-<li><code>keyboard_x11</code> : キーボードを使用する場合（<code>keyboard</code> でうまく行かない場合お試しください）</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">手動操作（ジョイコン／キーボード）</p>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th>ジョイコン</th>
-<th>キーボード</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ステアリング</td>
-<td>axes[0] (左スティック横)</td>
-<td>a / d</td>
-</tr>
-<tr>
-<td>アクセル</td>
-<td>axes[1] (左スティック縦)</td>
-<td>w / s</td>
-</tr>
-<tr>
-<td>DRIVE(前進)ギア</td>
-<td>button[5] (R1ボタン)</td>
-<td>1</td>
-</tr>
-<tr>
-<td>REVERSE(後進)ギア</td>
-<td>button[4] (L1ボタン)</td>
-<td>2</td>
-</tr>
-<tr>
-<td>turbo boost</td>
-<td>button[8]</td>
-<td>b</td>
-</tr>
-</tbody>
-</table>
-<p>注意：ジョイコンの場合は、button[3] (□ボタン)を押しながら、上記操作を行ってください</p>
-</div>
+<h3 id="control_method"><code>control_method</code> を確認する</h3>
+<p><code>aichallenge/workspace/src/aichallenge_submit/aichallenge_submit_launch/launch/reference.launch.xml</code> の <code>control_method</code> が <code>mpc</code>（既定）になっていることを確認します。MPC制御アルゴリズムで走らせた走行データを取得でき、とりあえずのデータ取得を行う場合に便利です（mpcを使用してデータ取得する場合は、AWSIMのIMUとGNSSは有効にしてください）。</p>
+<p>自分で手動操作した走行データを取得する場合も、<code>control_method</code> は変更しません（<code>mpc</code> のままで構いません）。手動走行は <code>control_method</code> によらず、走行中にいつでも切り替えられます。手動走行に切り替えると、車両に送られる <code>/control/command/control_cmd</code> は手動操作の指令になり、それが記録されます。</p>
+<h3 id="_3">手動走行の準備</h3>
+<p>手動で走らせる場合は、<a href="../development/manual-driving.html">手動走行の方法</a>を参照して、使う入力デバイス（ゲームコントローラまたはキーボード）を選んでおきます。</p>
 <h3 id="rosbag">rosbagを保存する</h3>
 <ul>
 <li>新規ターミナルを開き、 <code>make autoware-bash</code> コマンドを実行してAutoware環境が有効なコンテナに入ります</li>
@@ -3116,7 +3119,7 @@
 <span class="c1"># ある程度走行データが取得できたら、ctrl-c</span>
 </code></pre></div>
 <h3 id="autoware">Autowareを起動して走行する</h3>
-<p>上記作業と並行して、新規ターミナルを開き、 <code>make dev</code> コマンドによってAutowareとAWSIMを起動して走行開始します。必要に応じてキーボード操作などで車両を走らせます。</p>
+<p>上記作業と並行して、新規ターミナルを開き、 <code>make dev</code> コマンドによってAutowareとAWSIMを起動して走行開始します。手動で走らせる場合は、A ボタン（キーボードでは z）で手動に切り替えてから操作します（<a href="../development/manual-driving.html#controls">手動走行の方法</a>）。</p>
 <div class="highlight"><pre><span></span><code>make<span class="w"> </span>dev
 </code></pre></div>
 <h2 id="step3">Step3. 学習</h2>
@@ -3207,7 +3210,7 @@ cp<span class="w"> </span>./weights/converted_weights.npy<span class="w"> </span
 <li>その後、いつも通り <code>make dev</code> コマンドによって起動すると、 TinyLidarNetによって車両が動き出します。</li>
 </ul>
 <h2 id="tinylidarnettips">TinyLidarNetのTips</h2>
-<h3 id="_3">アクセル制御の追加</h3>
+<h3 id="_4">アクセル制御の追加</h3>
 <p>現在のdefault設定では、TinyLidarNetはステアリング制御のみを行い、<a href="https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/aichallenge/workspace/src/aichallenge_submit/tiny_lidar_net_controller/config/tiny_lidar_net_node.param.yaml">加速度は固定値</a>で制御しています。<code>control_mode: "ai"</code>に変更すると、目標加速度もTinyLidarNetの出力から決めます。この場合、加速度も学習しておく必要があります。負の目標加速度は必ずしもブレーキ操作を意味しません。</p>
 <h3 id="common-parameters">学習と推論の共通パラメータ</h3>
 <p>以下は、<a href="https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/pull/362">PR #362</a>が入った<code>dev</code>ブランチの設定です。旧版には共通設定ファイルがないため、使用中のブランチ・コミットを確認してください。</p>
@@ -3251,7 +3254,7 @@ cp<span class="w"> </span>./weights/converted_weights.npy<span class="w"> </span
 <p>rosbagから<code>.npy</code>を作る<code>extract_data_from_bag.py</code>には、別に<code>ExtractionConfig.max_scan_range</code>があります。共通YAMLを変えても、抽出済みデータや学習済みの重みは自動で更新されません。<code>max_range</code>を変える場合は、抽出時のクリップ・無反射値の置換、学習時の正規化、推論時の前処理を確認し、必要に応じて元のrosbagから再抽出・再学習してください。</p>
 </div>
 <h2 id="tips">TinyLidarNetとPilotNetで共通のTips</h2>
-<h3 id="_4">他車両・障害物が存在するシナリオの学習</h3>
+<h3 id="_5">他車両・障害物が存在するシナリオの学習</h3>
 <ul>
 <li>単独走行であれば、ML Plannerを用いる必要性は低いですが、複数台走行の場合は、overtakeといった高度な意思決定が必要となり、機械学習の活躍場面が増えます。AWSIMの複数台走行やシナリオエディタを使用すれば、そのようなシーンの学習データを取得することができます</li>
 <li><code>make dev</code> コマンドで実行後、画面上部の 「top」 ボタンをクリックし、「Scenario Editor」をクリックします<ul>
@@ -3308,7 +3311,7 @@ cp<span class="w"> </span>./weights/converted_weights.npy<span class="w"> </span
 <li>モデルを学習させながら、同時に <code>make dev</code> で走行テストを行うことがあります。このとき、 <code>make down</code> でAutowareとAWSIMを終了させると、<code>make autoware-bash</code> で起動したモデル学習用のコンテナも終了してしまいます。</li>
 <li><code>docker compose down simulator autoware</code> によってAutowareとAWSIMだけを終了することができます。</li>
 </ul>
-<h3 id="_5">学習用パラメータの変更例</h3>
+<h3 id="_6">学習用パラメータの変更例</h3>
 <p><code>aichallenge/ml_workspace/tiny_lidar_net/config/train.yaml</code> で学習用パラメータを調整できます。</p>
 <p>例えば、<code>epochs</code> の数値を増やすことで学習回数を変更することができます。収束が足りない場合は回数を増やしてみてください。ただし、単に回数を増やすだけだと過学習してしまうリスクもあります。使用する学習データ数などを考慮して調整が必要なパラメータです。</p>
 <h3 id="tensorboard">TensorBoardで学習の過程を確認する</h3>

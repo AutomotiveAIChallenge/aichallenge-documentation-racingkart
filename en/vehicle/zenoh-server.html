@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual Driving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -2660,6 +2688,10 @@
 
 
 <h1 id="zenoh">Zenoh 中継サーバー</h1>
+<div class="admonition note">
+<p class="admonition-title">運営向け手順書</p>
+<p>このページは運営向けの手順書です。</p>
+</div>
 <p>遠隔 PC と車両 ECU の Zenoh bridge は、EC2 上の中継 router（<code>zenohd</code>）に mTLS で接続します。このページは、その中継サーバーを立てる手順です。遠隔 PC 側の手順は<a href="remote.html">遠隔操作</a>、ECU 側は<a href="ecu-setup.html">ECU の初期構築</a>を参照してください。</p>
 <div class="highlight"><pre><span></span><code>遠隔 PC: joy_node → zenoh-bridge-ros2dds (-n /Ax) ─┐
                                                    ├─ mTLS → EC2: zenohd（号機ごとに別プロセス・別ポート）

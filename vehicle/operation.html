@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手動走行の方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -3040,6 +3068,11 @@
 <li><code>3 check autoware</code> を選んで Enter を押し、<code>OK</code> と表示されることを確認します。<code>NG</code> の場合は走行を開始せず、表示された失敗内容を運営に伝えます。</li>
 <li>RViz で自己位置や車両の状態を確認してから走行を再開します。最初は「ステアのみ自動」で低速走行で挙動を確認することを推奨します。</li>
 </ol>
+<div class="admonition warning">
+<p class="admonition-title">車両が動き出さない場合</p>
+<p>Autoware を起動（再起動）した直後の運転モードは「手動」です。ゲームコントローラの Y ボタンを押して「自動」に切り替えるまで、自動走行の指令は車両に送られません。モードは RViz の速度表示の下に表示されます（<a href="../development/manual-driving.html#driving-mode">運転モード</a>）。</p>
+<p>車両が緊急停止モードになっている場合は、運営による解除が必要です。自動でも手動でも車両が動き出さない場合は、運営に確認してください。</p>
+</div>
 <p>Autoware を再起動する場合は、次の順で操作します。</p>
 <ol>
 <li>運営に再起動することを申告し、車両を安全に停止させます。</li>
@@ -3066,117 +3099,19 @@
 </div>
 <h3 id="2-4">2-4. ゲームコントローラによる遠隔手動操作</h3>
 <ul>
-<li>参加チームにはゲームコントローラ（<a href="https://gaming.logicool.co.jp/ja-jp/products/gamepads/f310-gamepad.940-000137.html">ロジクール F310</a>）が渡されます。これで車両を遠隔から手動操作できます。また、ステアのみ自動走行とするモードも許可されています。この場合にはアクセルのみを手動操作します。</li>
+<li>参加チームにはゲームコントローラ（<a href="https://gaming.logicool.co.jp/ja-jp/products/gamepads/f310-gamepad.940-000137.html">ロジクール F310</a>）が渡されます。これで車両を遠隔から手動操作できます。また、ステアのみ自動走行とするモードも許可されています。この場合にはアクセルとブレーキを手動操作します。</li>
 <li>スタックした場合や、車両が予期せぬ挙動をした場合の復帰は参加チーム自身で行います。運営によるサポート（遠隔操作・物理的介入）はありません。ルールに則り手動走行で復帰してください。</li>
-<li>ゲームコントローラの各ボタンの機能は以下の図のとおりです。</li>
+<li>ボタンの割り当て、運転モード、ギアの切り替え、入力が途絶えたときの動作は、<a href="../development/manual-driving.html">手動走行の方法</a>を参照してください。</li>
+<li>参加者のゲームコントローラには、緊急停止の機能はありません。緊急停止とその解除は運営が行います。</li>
 </ul>
-<p><img alt="ロジクール F310" src="images/f310-controller.png" /></p>
-<table>
-<thead>
-<tr>
-<th>ボタン・軸</th>
-<th>機能</th>
-<th>備考</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Button A</td>
-<td>モード選択（手動）</td>
-<td>選択する前に運営に申告が必要です</td>
-</tr>
-<tr>
-<td>Button B</td>
-<td>モード選択（アクセルのみ自動）</td>
-<td>使用禁止です</td>
-</tr>
-<tr>
-<td>Button X</td>
-<td>モード選択（ステアのみ自動）</td>
-<td>使用可能です。アクセルのみ右トリガーで手動操作します</td>
-</tr>
-<tr>
-<td>Button Y</td>
-<td>モード選択（自動）</td>
-<td>通常はこちらを選びます</td>
-</tr>
-<tr>
-<td>Button 上</td>
-<td>ギア（Drive）</td>
-<td>アクセル操作によって前進します</td>
-</tr>
-<tr>
-<td>Button 左</td>
-<td>ギア（Neutral）</td>
-<td>未使用</td>
-</tr>
-<tr>
-<td>Button 下</td>
-<td>ギア（Reverse）</td>
-<td>アクセル操作によって後進します</td>
-</tr>
-<tr>
-<td>Button L, R</td>
-<td>緊急停止</td>
-<td></td>
-</tr>
-<tr>
-<td>Button Start, Back</td>
-<td>緊急停止</td>
-<td></td>
-</tr>
-<tr>
-<td>Button Mode</td>
-<td>未使用</td>
-<td>消灯状態にします</td>
-</tr>
-<tr>
-<td>左スティック X軸</td>
-<td>ステアリング</td>
-<td>手動走行時に使用します</td>
-</tr>
-<tr>
-<td>左スティック Y軸</td>
-<td>未使用</td>
-<td></td>
-</tr>
-<tr>
-<td>右スティック X軸</td>
-<td>未使用</td>
-<td></td>
-</tr>
-<tr>
-<td>右スティック Y軸</td>
-<td>未使用</td>
-<td></td>
-</tr>
-<tr>
-<td>左トリガー</td>
-<td>ブレーキ</td>
-<td>手動走行・ステアのみ自動走行時に使用します</td>
-</tr>
-<tr>
-<td>右トリガー</td>
-<td>アクセル</td>
-<td>手動走行・ステアのみ自動走行時に使用します</td>
-</tr>
-</tbody>
-</table>
 <div class="admonition warning">
 <p class="admonition-title">コントローラの注意事項</p>
 <ul>
-<li>Modeは必ず消灯状態にしてください</li>
-<li>予期せず緊急停止状態になることを防ぐため、不要なボタンは押さないでください</li>
-<li>緊急停止してしまうと、解除する必要があります。解除は運営に申告してください</li>
+<li>コントローラのModeは必ず消灯状態にしてください</li>
 <li>アクセル（右トリガー）は、なれるまではゆっくり押してください</li>
 <li>停止するためにはブレーキ（左トリガー）を押してください</li>
-<li>手動走行する際には、ギアの操作を忘れないよう気をつけてください</li>
-<li>モード状態を確認する手段がないため、モード選択ボタンを何回か連打することをおすすめします。手動走行する場合の例：<ul>
-<li>Aボタンを連打（モード選択（手動））</li>
-<li>上ボタンを連打（ギア（Drive））</li>
-<li>右トリガーをゆっくりと押す（アクセル）</li>
-</ul>
-</li>
+<li>手動走行する際には、ギアの操作を忘れないよう気をつけてください。ギアは止まってから切り替えてください</li>
+<li>モードを切り替えたら、RViz の表示で切り替わったことを確認してください（<a href="../development/manual-driving.html#manual-driving-example">手動走行の手順の例</a>）</li>
 </ul>
 </div>
 <div class="admonition warning">

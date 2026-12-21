@@ -991,6 +991,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/manual-driving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手動走行の方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/multiplay.html" class="md-nav__link">
         
   
@@ -3141,7 +3169,9 @@
 <h3 id="start-behavior">スタート時の挙動</h3>
 <ul>
 <li>スタート時の並び順は縦一列で、シミュレータとは異なります。</li>
-<li>レース開始を表すトピックは配信されず、手動モードから自動モードに切り替わるのみです。スタート位置での待機中にスタック判定が働いて、いきなり後退や切り返しを始めてしまわないよう、各チームで対処する必要があります。</li>
+<li>レース開始を表すトピックは配信されず、運営が車両のモードを手動から自動に切り替えるのみです（運転モードセレクタの運転モードとは別です）。</li>
+<li>車両の Autoware は手動モードで起動します。ゲームコントローラの Y ボタンで自動に切り替えておかないと、運営がレースを開始しても車両は走り出しません（<a href="../development/manual-driving.html#driving-mode">運転モード</a>）。</li>
+<li>スタート位置での待機中にスタック判定が働いて、いきなり後退や切り返しを始めてしまわないよう、各チームで対処する必要があります。</li>
 </ul>
 <h2 id="tbd">後日掲載する情報</h2>
 <ul>
