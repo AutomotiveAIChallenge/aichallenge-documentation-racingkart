@@ -36,6 +36,9 @@
     },
     {
       "pattern": "^#control-mode-selector$"
+    },
+    {
+      "pattern": "^#two-stage-switching$"
     }
   ]
 }
