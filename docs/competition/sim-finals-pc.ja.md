@@ -324,8 +324,7 @@ make down
         # Slow（減速）
         ros2 topic pub --once /awsim/cmd std_msgs/msg/Float32MultiArray "{data: [0.0, 1.0]}"
         ros2 topic pub --once /awsim/cmd std_msgs/msg/Float32MultiArray "{data: [0.0, 0.0]}"
-
-        # ギア切り替え
-        ros2 topic pub --once /control/command/gear_cmd autoware_auto_vehicle_msgs/msg/GearCommand "{command: 20}"
-        ros2 topic pub --once /control/command/gear_cmd autoware_auto_vehicle_msgs/msg/GearCommand "{command: 2}"
         ```
+
+- **ゲームコントローラまたはキーボードによる手動走行**：運転モードを手動に切り替えて、車両を手動で走らせることができます（[手動走行の方法](../development/manual-driving.ja.md)）。
+    - **手動走行を行うと、ペナルティが付与されます。**

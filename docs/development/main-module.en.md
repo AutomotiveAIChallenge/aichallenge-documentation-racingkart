@@ -62,9 +62,17 @@ By incorporating your custom nodes, you can improve driving performance and incr
 
 For example, you can consider the following configuration, implement "Planning" and "Control" separately, or implement a node that handles both "Planning & Control."
 
-You are free to customize as long as the ROS topics for route input and vehicle interface output match.
+You are free to customize as long as the ROS topics for route input and vehicle interface output match. See [Inputs and outputs of the participant submission](../specifications/interface.en.md#participant-io) for the topics.
 
 ![racing-diagram](./images/architecture/racing_simple.png)
+
+## Switching the driving mode (manual and autonomous driving)
+
+For manual driving with a game controller or a keyboard, two nodes are provided: the manual controller (`manual_controller`) and the control mode selector (`control_mode_selector`). The manual controller creates manual driving commands from the input of the game controller or the keyboard. The control mode selector switches, depending on the driving mode, whether the autonomous commands or the manual driving commands are sent to the vehicle. These nodes always run, so you can switch between manual and autonomous driving at any time while driving. See [Manual Driving](manual-driving.en.md) for the controls.
+
+These nodes (`joy`, `manual_controller` and `control_mode_selector`) are provided by the organizers, and participants cannot change them.
+
+Every control method publishes its commands to `/control/control_mode_selector/auto/control_cmd`. The control mode selector provided by the organizers receives them and sends them to the vehicle as `/control/command/control_cmd` when the driving mode is autonomous.
 
 ## Workspace Structure
 

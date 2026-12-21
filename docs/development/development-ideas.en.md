@@ -23,7 +23,6 @@ Participants will proceed with development by customizing this code and paramete
     - `pure_pursuit`: Pure Pursuit-based control
     - `tiny_lidar_net`: TinyLiDARNet End-to-End control (outputs acceleration and steering angle directly from 750 LiDAR points)
     - `pilot_net`: PilotNet End-to-End control
-    - `joycon`: Manual teleoperation
 
     For example, to try End-to-End control, change the `default` value of `control_method` in `reference.launch.xml` to `pilot_net` and [run](development-guide.en.md) it.
 
