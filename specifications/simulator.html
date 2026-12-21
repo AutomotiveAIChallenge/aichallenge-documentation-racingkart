@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../stylesheets/custom.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4185,12 +4185,16 @@
 <td>10 km/h</td>
 </tr>
 <tr>
+<td>減速の仕方</td>
+<td>10 km/h を超えている車両はアクセルを踏んでいても約 2.9 m/s² で減速（30 km/h からは約 2 秒）。10 km/h 以下の走行とブレーキは変わらない</td>
+</tr>
+<tr>
 <td>持続時間</td>
 <td>10 秒</td>
 </tr>
 <tr>
 <td>使用回数</td>
-<td>既定 1 回（<code>--slowdowns</code>）</td>
+<td>既定 1 回（<code>--slowdowns</code>）。残り回数は <code>/awsim/status</code> の index 7、Slow を受けている最中かは index 8</td>
 </tr>
 </tbody>
 </table>
@@ -4237,7 +4241,7 @@
 
     loop 各ラップ
         Autoware-&gt;&gt;AWSIM: /control/command/control_cmd
-        AWSIM-&gt;&gt;Autoware: /awsim/status (7フィールド)
+        AWSIM-&gt;&gt;Autoware: /awsim/status (9フィールド)
         AWSIM-&gt;&gt;AWSIM: LapComplete
     end
 
