@@ -324,8 +324,9 @@ RGBカメラが車両に搭載されています。`/sensing/camera/image_raw`�
 | **項目**     | **値**    |
 | ------------ | --------- |
 | 速度制限     | 10 km/h   |
+| 減速の仕方   | 10 km/h を超えている車両はアクセルを踏んでいても約 2.9 m/s² で減速（30 km/h からは約 2 秒）。10 km/h 以下の走行とブレーキは変わらない |
 | 持続時間     | 10 秒     |
-| 使用回数     | 既定 1 回（`--slowdowns`） |
+| 使用回数     | 既定 1 回（`--slowdowns`）。残り回数は `/awsim/status` の index 7、Slow を受けている最中かは index 8 |
 
 使用条件（効果中は全員使用不可、1位は使用不可など）と、ブーストとの関係は[ルール](../competition/sw-class.ja.md)を参照してください。発動は `/awsim/cmd` の index 1 で行います（[インターフェース](./interface.ja.md#awsimcmd)）。
 
@@ -361,7 +362,7 @@ sequenceDiagram
 
     loop 各ラップ
         Autoware->>AWSIM: /control/command/control_cmd
-        AWSIM->>Autoware: /awsim/status (7フィールド)
+        AWSIM->>Autoware: /awsim/status (9フィールド)
         AWSIM->>AWSIM: LapComplete
     end
 
