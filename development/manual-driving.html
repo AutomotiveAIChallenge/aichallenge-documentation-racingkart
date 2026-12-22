@@ -1129,10 +1129,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#awsim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        シミュレーション
+        AWSIM
       
     </span>
   </a>
@@ -1140,7 +1140,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         実車
@@ -1167,7 +1167,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         緊急停止
@@ -1178,7 +1178,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#two-stage-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        運営側の切り替えとの関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         注意事項
@@ -2738,10 +2749,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#awsim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        シミュレーション
+        AWSIM
       
     </span>
   </a>
@@ -2749,7 +2760,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         実車
@@ -2776,7 +2787,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         緊急停止
@@ -2787,7 +2798,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#two-stage-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        運営側の切り替えとの関係
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         注意事項
@@ -2867,10 +2889,10 @@
 
 <h1 id="_1">手動走行の方法</h1>
 <div class="admonition warning">
-<p class="admonition-title">AWSIM 自身の手動モードは別物です</p>
-<p>AWSIM の画面左上の A/M ボタンで切り替える手動モードは、このページの手動走行とは関係がなく、運転モードにも現れません。操作が競合するため、AWSIM の手動モードと、このページの手動走行を同時に使わないでください。</p>
+<p class="admonition-title">AWSIM の A/M ボタンは運転モードとは別の切り替えです</p>
+<p>AWSIM の画面左上の A/M ボタンは、このページの運転モードを切り替えるものではありません。これは、運転モードの後ろにある、運営側の切り替えを行います（<a href="#two-stage-switching">運営側の切り替えとの関係</a>）。AWSIM では、通常は A のままにしてください。</p>
 </div>
-<p>ゲームコントローラまたはキーボードで、車両を手動で走らせる方法です。シミュレーション（AWSIM）と実車で、同じ仕組み・同じ操作です。</p>
+<p>ゲームコントローラまたはキーボードで、車両を手動で走らせる方法です。AWSIM と実車で、同じ仕組み・同じ操作です。</p>
 <h2 id="_2">仕組み</h2>
 <p>手動走行は、<code>aichallenge_system</code> に含まれる 2 つのノードが担います。どちらも Autoware と一緒に常に起動しているので、走行中にいつでも手動走行に切り替えられます。</p>
 <table>
@@ -2926,7 +2948,7 @@
 </table>
 <ul>
 <li>起動時の運転モード<ul>
-<li>シミュレーション: 自動（<code>AUTONOMOUS</code>）</li>
+<li>AWSIM: 自動（<code>AUTONOMOUS</code>）</li>
 <li>実車: 手動（<code>MANUAL</code>）<ul>
 <li><strong>Y ボタンで自動に切り替えるまで、自動走行の指令は車両に送られません。</strong></li>
 </ul>
@@ -3014,7 +3036,7 @@
 </ol>
 <h2 id="input-device">入力デバイスの選び方</h2>
 <p>準決勝・決勝では、ゲームコントローラが用意されます。</p>
-<h3 id="_4">シミュレーション</h3>
+<h3 id="awsim">AWSIM</h3>
 <p>既定では、Autoware のコンテナに繋いだゲームコントローラを読みます。キーボードを使う場合は、<code>aichallenge/workspace/src/aichallenge_system/manual_controller/launch/manual_controller.launch.xml</code> の次の行の <code>value</code> を書き換えます。</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;let</span><span class="w"> </span><span class="na">name=</span><span class="s">"manual_controller_default_input_source"</span><span class="w"> </span><span class="na">value=</span><span class="s">"joy"</span><span class="w"> </span><span class="na">if=</span><span class="s">"$(var simulation)"</span><span class="nt">/&gt;</span>
 </code></pre></div>
@@ -3051,7 +3073,7 @@
 <li>AWSIM 自身のキーボード操作（<a href="../specifications/simulator.html">シミュレータ</a>）は、Autoware の指令で走っているあいだは働きません</li>
 </ul>
 </div>
-<h3 id="_5">実車</h3>
+<h3 id="_4">実車</h3>
 <p>ゲームコントローラは遠隔 PC に繋ぎます。遠隔 PC で起動した <code>joy.bash</code> の入力が、zenoh を経由して車両の Autoware に届きます。この設定は運営が行うため、参加者の対応は不要です。設定の手順は<a href="../vehicle/remote.html">遠隔操作</a>にあります。</p>
 <h2 id="input-lost">入力が途絶えたとき</h2>
 <p>手動とステアのみ自動の間に、ゲームコントローラやキーボードの入力が途絶えたとき（遠隔 PC との通信が切れたときなど）は、次のように動作します。自動のときは影響を受けません。</p>
@@ -3083,11 +3105,52 @@
 <li>600 秒は暫定の値で、今後変わる可能性があります。</li>
 <li>入力が戻れば、すぐに通常の動作に戻ります。</li>
 </ul>
-<h2 id="_6">緊急停止</h2>
+<h2 id="_5">緊急停止</h2>
 <p>参加者のゲームコントローラやキーボードには、緊急停止の機能はありません。実車の緊急停止とその解除は運営が行います。参加者が車両を止めるときは、手動に切り替えてからブレーキを押してください。</p>
-<h2 id="_7">注意事項</h2>
+<h2 id="two-stage-switching">運営側の切り替えとの関係</h2>
+<p>自動と手動の切り替えは 2 段になっています。参加者が切り替える運転モード（運転モードセレクタ）の後ろに、運営側の切り替えがあります。運営側の切り替えは、実車では遠隔 SD（運営の遠隔セーフティドライバー）が、AWSIM では画面左上の A/M ボタンが受け持ちます。</p>
+<pre class="mermaid"><code>flowchart LR
+    CTRL["参加者の制御ノード"] --&gt; SEL
+    MAN["参加者のゲームコントローラ&lt;br/&gt;キーボード"] --&gt; SEL
+    SEL["運転モードセレクタ&lt;br/&gt;（参加者が切り替え）"] --&gt;|"/control/command/control_cmd&lt;br/&gt;/control/command/gear_cmd"| GATE
+    OPS["実車: 遠隔 SD の操作&lt;br/&gt;AWSIM: AWSIM 自身の操作"] --&gt; GATE
+    GATE["運営側の切り替え&lt;br/&gt;（実車: 遠隔 SD、AWSIM: A/M ボタン）"] --&gt; VEH["車両"]</code></pre>
+<p>運営側の切り替えのオート・マニュアルは、自動走行と手動走行の切り替えではありません。参加者に操作権を渡すか、取り上げるかの切り替えです。自動か手動かは、参加者が運転モードで選びます。</p>
+<table>
+<thead>
+<tr>
+<th>運営側の切り替え</th>
+<th>意味</th>
+<th>車両に反映される操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オート<br>・実車: 遠隔 SD の Y ボタン<br>・AWSIM: A/M ボタンで A</td>
+<td>参加者に操作権を渡す</td>
+<td>・運転モードセレクタの出力<br>・参加者が運転モードで自動・ステアのみ自動・手動を選べます</td>
+</tr>
+<tr>
+<td>マニュアル<br>・実車: 遠隔 SD の A ボタン<br>・AWSIM: A/M ボタンで M</td>
+<td>参加者から操作権を取り上げる</td>
+<td>・実車: 遠隔 SD の操作<br>・AWSIM: AWSIM 自身の操作（キーボード、ゲームコントローラの左スティック）<br>・参加者の指令は反映されません</td>
+</tr>
+<tr>
+<td>ステアのみオート<br>・実車: 遠隔 SD の X ボタン<br>・AWSIM: なし</td>
+<td>アクセル・ブレーキ・ギアの操作権だけを取り上げる</td>
+<td>・操舵: 運転モードセレクタの出力（参加者の運転モードが手動なら、参加者の操舵）<br>・アクセル・ブレーキ・ギア: 遠隔 SD の操作</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>実車では、運営が車両を手動モードや緊急停止にしている間、参加者の操作と自動走行の指令は車両に反映されません。</strong> RViz に <code>AUTONOMOUS</code> と表示されていても同じです。</li>
+<li>運営側がマニュアルのあいだは（つまり、参加者から操作権を取り上げているあいだは）、運転モードを切り替えても車両の動きは変わりません。</li>
+<li>運転モード（RViz の表示）は、運営側の切り替えを反映しません。RViz に <code>AUTONOMOUS</code> と表示されていても、運営側がマニュアルのときは、自動走行の指令は車両に送られません。運営側がステアのみオートのときは、操舵だけが送られます。</li>
+<li>運営側の切り替えの状態は <code>/vehicle/status/control_mode</code> に出ます。運転モードは <code>/control/control_mode_selector/control_mode</code> に出る別のトピックです。</li>
+<li>AWSIM では、A/M ボタンを A のままにして、運転モードで切り替えてください。2 段を組み合わせて使う必要は通常ありません。</li>
+</ul>
+<h2 id="_6">注意事項</h2>
+<ul>
+<li><strong>実車では、運営が車両をマニュアルや緊急停止にしている間、参加者の操作と自動走行の指令は車両に反映されません。ステアのみオートの間は、操舵だけが反映されます。</strong> RViz に <code>AUTONOMOUS</code> と表示されていても同じです（<a href="#two-stage-switching">運営側の切り替えとの関係</a>）。</li>
 <li><strong>大会での手動走行の扱いは、ルールに従ってください。</strong></li>
 </ul>
 <p>詳細は、リポジトリの <a href="https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md">docs/spec/control-mode-selector.md</a> を参照してください。</p>

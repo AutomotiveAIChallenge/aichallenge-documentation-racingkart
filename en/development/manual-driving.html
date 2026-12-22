@@ -1129,10 +1129,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#simulation" class="md-nav__link">
+  <a href="#awsim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Simulation
+        AWSIM
       
     </span>
   </a>
@@ -1171,6 +1171,17 @@
     <span class="md-ellipsis">
       
         Emergency stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-stage-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to the organizer-side switch
       
     </span>
   </a>
@@ -2738,10 +2749,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#simulation" class="md-nav__link">
+  <a href="#awsim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Simulation
+        AWSIM
       
     </span>
   </a>
@@ -2780,6 +2791,17 @@
     <span class="md-ellipsis">
       
         Emergency stop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-stage-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relation to the organizer-side switch
       
     </span>
   </a>
@@ -2867,10 +2889,10 @@
 
 <h1 id="manual-driving">Manual Driving</h1>
 <div class="admonition warning">
-<p class="admonition-title">The manual mode of AWSIM itself is a different thing</p>
-<p>The manual mode switched with the A/M button at the top left of the AWSIM screen is not related to the manual driving on this page, and it does not appear as a driving mode. The two conflict with each other, so do not use the manual mode of AWSIM and the manual driving on this page at the same time.</p>
+<p class="admonition-title">The A/M button of AWSIM is a different switch from the driving mode</p>
+<p>The A/M button at the top left of the AWSIM screen does not switch the driving mode on this page. It is the organizer-side switch placed after the driving mode (see <a href="#two-stage-switching">Relation to the organizer-side switch</a>). In AWSIM, keep it at A.</p>
 </div>
-<p>This page explains how to drive the vehicle manually with a game controller or a keyboard. The same mechanism and the same controls are used in the simulation (AWSIM) and on the real vehicle.</p>
+<p>This page explains how to drive the vehicle manually with a game controller or a keyboard. The same mechanism and the same controls are used in AWSIM and on the real vehicle.</p>
 <h2 id="mechanism">Mechanism</h2>
 <p>Manual driving is handled by two nodes in <code>aichallenge_system</code>. Both always run together with Autoware, so you can switch to manual driving at any time while driving.</p>
 <table>
@@ -2926,7 +2948,7 @@
 </table>
 <ul>
 <li>Initial driving mode<ul>
-<li>Simulation: autonomous (<code>AUTONOMOUS</code>)</li>
+<li>AWSIM: autonomous (<code>AUTONOMOUS</code>)</li>
 <li>Real vehicle: manual (<code>MANUAL</code>)<ul>
 <li><strong>Autonomous commands are not sent to the vehicle until you switch to autonomous with the Y button.</strong></li>
 </ul>
@@ -3014,7 +3036,7 @@
 </ol>
 <h2 id="input-device">Choosing the input device</h2>
 <p>In the semifinal and the finals, a game controller is provided.</p>
-<h3 id="simulation">Simulation</h3>
+<h3 id="awsim">AWSIM</h3>
 <p>By default, the game controller connected to the Autoware container is read. To use the keyboard, change the <code>value</code> of the following line in <code>aichallenge/workspace/src/aichallenge_system/manual_controller/launch/manual_controller.launch.xml</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;let</span><span class="w"> </span><span class="na">name=</span><span class="s">"manual_controller_default_input_source"</span><span class="w"> </span><span class="na">value=</span><span class="s">"joy"</span><span class="w"> </span><span class="na">if=</span><span class="s">"$(var simulation)"</span><span class="nt">/&gt;</span>
 </code></pre></div>
@@ -3085,9 +3107,50 @@
 </ul>
 <h2 id="emergency-stop">Emergency stop</h2>
 <p>The game controller and the keyboard of participants have no emergency stop function. The organizers trigger and release the emergency stop of the real vehicle. To stop the vehicle, participants switch to manual and press the brake.</p>
+<h2 id="two-stage-switching">Relation to the organizer-side switch</h2>
+<p>Switching between autonomous and manual happens in two stages. After the driving mode that participants switch (the control mode selector), there is a switch on the organizer side. On the real vehicle, the remote SD (the remote safety driver of the organizers) handles it. In AWSIM, the A/M button at the top left of the screen handles it.</p>
+<pre class="mermaid"><code>flowchart LR
+    CTRL["Participant control nodes"] --&gt; SEL
+    MAN["Participant game controller&lt;br/&gt;keyboard"] --&gt; SEL
+    SEL["Control mode selector&lt;br/&gt;(switched by participants)"] --&gt;|"/control/command/control_cmd&lt;br/&gt;/control/command/gear_cmd"| GATE
+    OPS["Real vehicle: remote SD operation&lt;br/&gt;AWSIM: operation of AWSIM itself"] --&gt; GATE
+    GATE["Organizer-side switch&lt;br/&gt;(real vehicle: remote SD, AWSIM: A/M button)"] --&gt; VEH["Vehicle"]</code></pre>
+<p>The autonomous and manual of the organizer-side switch do not switch between autonomous driving and manual driving. They switch whether control authority is given to or taken from the participants. Participants choose autonomous or manual with the driving mode.</p>
+<table>
+<thead>
+<tr>
+<th>Organizer-side switch</th>
+<th>Meaning</th>
+<th>Operation applied to the vehicle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autonomous<br>・Real vehicle: Y button of the remote SD<br>・AWSIM: A with the A/M button</td>
+<td>Gives control authority to the participants</td>
+<td>・The output of the control mode selector<br>・Participants can choose autonomous, steer-only autonomous or manual with the driving mode</td>
+</tr>
+<tr>
+<td>Manual<br>・Real vehicle: A button of the remote SD<br>・AWSIM: M with the A/M button</td>
+<td>Takes control authority from the participants</td>
+<td>・Real vehicle: the remote SD operation<br>・AWSIM: the operation of AWSIM itself (keyboard, left stick of the game controller)<br>・Participant commands are not applied</td>
+</tr>
+<tr>
+<td>Steer-only autonomous<br>・Real vehicle: X button of the remote SD<br>・AWSIM: none</td>
+<td>Takes only the control authority over the accelerator, brake and gear</td>
+<td>・Steering: the output of the control mode selector (the participant steering if the participant driving mode is manual)<br>・Accelerator, brake and gear: the remote SD operation</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>While the organizer-side switch is manual, switching the driving mode does not change how the vehicle moves.</li>
+<li>The driving mode (shown in RViz) does not reflect the organizer-side switch. Even when RViz shows <code>AUTONOMOUS</code>, autonomous commands are not sent to the vehicle while the organizer-side switch is manual. While it is steer-only autonomous, only the steering is sent.</li>
+<li>The state of the organizer-side switch is published on <code>/vehicle/status/control_mode</code>. The driving mode is published on a different topic, <code>/control/control_mode_selector/control_mode</code>.</li>
+<li>In AWSIM, keep the A/M button at A and switch with the driving mode. You usually do not need to combine the two stages.</li>
+</ul>
 <h2 id="notes">Notes</h2>
 <ul>
-<li><strong>On the real vehicle, while the organizers put the vehicle in manual mode or emergency stop, participant operations and autonomous commands are not applied to the vehicle.</strong> This is the case even when RViz shows <code>AUTONOMOUS</code>.</li>
+<li><strong>On the real vehicle, while the organizers put the vehicle in manual mode or emergency stop, participant operations and autonomous commands are not applied to the vehicle. While it is in steer-only autonomous, only the steering is applied.</strong> This is the case even when RViz shows <code>AUTONOMOUS</code> (see <a href="#two-stage-switching">Relation to the organizer-side switch</a>).</li>
 <li><strong>Follow the rules for manual driving in the competition.</strong></li>
 </ul>
 <p>See <a href="https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md">docs/spec/control-mode-selector.md</a> in the repository for details.</p>

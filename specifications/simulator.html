@@ -3530,9 +3530,10 @@
 <p><img alt="awsim_startup_boost_slow" src="../assets/awsim_startup_boost_slow.jpg" /></p>
 <p><code>make dev</code> で起動した場合、AutowareとともにAWSIMが起動して直接シミュレーション画面が表示されます。</p>
 <ul>
-<li>画面左上のA/Mボタンをクリックするとモード切替ができます（自動/手動）<ul>
-<li>手動モード中は、後述のキーボード操作によって運転が可能です</li>
-<li>これは AWSIM 自身の手動モードで、Autoware 側の手動走行（ゲームコントローラまたはキーボードで、運転モードセレクタを通して走らせるもの）とは別物です。Autoware 側の手動走行は<a href="../development/manual-driving.html">手動走行の方法</a>を参照してください</li>
+<li>画面左上のA/Mボタンをクリックすると、Autoware の指令で走るか（A）、AWSIM 自身のキーボード操作で走るか（M）を切り替えられます<ul>
+<li>A のときは、Autoware の運転モードセレクタの出力（参加者が選んだ運転モードの指令）で走ります</li>
+<li>M のときは、Autoware からの指令を受け付けず、後述のキーボード操作によって運転が可能です</li>
+<li>A/M ボタンは、Autoware 側の運転モード（自動・ステアのみ自動・手動）を切り替えるものではありません。A/M ボタンを押してもAutoware 側の運転モードは変わりません。Autoware 側の手動走行（ゲームコントローラまたはキーボードで、運転モードセレクタを通して走らせるもの）は<a href="../development/manual-driving.html">手動走行の方法</a>を、2 つの切り替えの関係は<a href="../development/manual-driving.html#two-stage-switching">運営側の切り替えとの関係</a>を参照してください</li>
 </ul>
 </li>
 <li>画面左上のD/Rボタンをクリックするとギア切替ができます（前進/後進）</li>
