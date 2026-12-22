@@ -55,7 +55,7 @@ The autonomous and manual of the organizer-side switch do not switch between aut
 | Steer-only autonomous<br>・Real vehicle: X button of the remote SD<br>・AWSIM: none | Takes only the control authority over the accelerator, brake and gear | ・Steering: the output of the control mode selector (the participant steering if the participant driving mode is manual)<br>・Accelerator, brake and gear: the remote SD operation |
 
 - While the organizer-side switch is manual, switching the driving mode does not change how the vehicle moves.
-- The driving mode (shown in RViz) does not reflect the organizer-side switch. Even when RViz shows `AUTONOMOUS`, autonomous commands are not sent to the vehicle while the organizer-side switch is not autonomous.
+- The driving mode (shown in RViz) does not reflect the organizer-side switch. Even when RViz shows `AUTONOMOUS`, autonomous commands are not sent to the vehicle while the organizer-side switch is manual. While it is steer-only autonomous, only the steering is sent.
 - The state of the organizer-side switch is published on `/vehicle/status/control_mode`. The driving mode is published on a different topic, `/control/control_mode_selector/control_mode`.
 - In the simulation, keep the A/M button at A and switch with the driving mode. You usually do not need to combine the two stages.
 
@@ -143,7 +143,7 @@ The game controller and the keyboard of participants have no emergency stop func
 
 ## Notes
 
-- **On the real vehicle, while the organizers put the vehicle in a mode other than autonomous or in emergency stop, participant operations and autonomous commands are not applied to the vehicle.** This is the case even when RViz shows `AUTONOMOUS` (see [Relation to the organizer-side switch](#two-stage-switching)).
+- **On the real vehicle, while the organizers put the vehicle in manual mode or emergency stop, participant operations and autonomous commands are not applied to the vehicle. While it is in steer-only autonomous, only the steering is applied.** This is the case even when RViz shows `AUTONOMOUS` (see [Relation to the organizer-side switch](#two-stage-switching)).
 - **Follow the rules for manual driving in the competition.**
 
 See [docs/spec/control-mode-selector.md](https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md) in the repository for details.
