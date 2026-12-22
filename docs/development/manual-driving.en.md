@@ -1,9 +1,9 @@
 # Manual Driving
 
-!!! warning "The manual mode of AWSIM itself is a different thing"
-    The manual mode switched with the A/M button at the top left of the AWSIM screen is not related to the manual driving on this page, and it does not appear as a driving mode. The two conflict with each other, so do not use the manual mode of AWSIM and the manual driving on this page at the same time.
+!!! warning "The A/M button of AWSIM is a different switch from the driving mode"
+    The A/M button at the top left of the AWSIM screen does not switch the driving mode on this page. It is the organizer-side switch placed after the driving mode (see [Relation to the organizer-side switch](#two-stage-switching)). In AWSIM, keep it at A.
 
-This page explains how to drive the vehicle manually with a game controller or a keyboard. The same mechanism and the same controls are used in the simulation (AWSIM) and on the real vehicle.
+This page explains how to drive the vehicle manually with a game controller or a keyboard. The same mechanism and the same controls are used in AWSIM and on the real vehicle.
 
 ## Mechanism
 
@@ -27,7 +27,7 @@ The commands of the participant control nodes (mpc etc.) also go to the vehicle 
 | Autonomous (`AUTONOMOUS`) | Autonomous | Autonomous | Autonomous |
 
 - Initial driving mode
-    - Simulation: autonomous (`AUTONOMOUS`)
+    - AWSIM: autonomous (`AUTONOMOUS`)
     - Real vehicle: manual (`MANUAL`)
         - **Autonomous commands are not sent to the vehicle until you switch to autonomous with the Y button.**
 - The driving mode returns to the initial mode when Autoware is restarted.
@@ -71,7 +71,7 @@ The game controller is assumed to have the layout of the [Logicool (Logitech) F3
 
 In the semifinal and the finals, a game controller is provided.
 
-### Simulation
+### AWSIM
 
 By default, the game controller connected to the Autoware container is read. To use the keyboard, change the `value` of the following line in `aichallenge/workspace/src/aichallenge_system/manual_controller/launch/manual_controller.launch.xml`.
 
@@ -115,9 +115,35 @@ When the input from the game controller or the keyboard is lost in manual or ste
 
 The game controller and the keyboard of participants have no emergency stop function. The organizers trigger and release the emergency stop of the real vehicle. To stop the vehicle, participants switch to manual and press the brake.
 
+## Relation to the organizer-side switch { #two-stage-switching }
+
+Switching between autonomous and manual happens in two stages. After the driving mode that participants switch (the control mode selector), there is a switch on the organizer side. On the real vehicle, the remote SD (the remote safety driver of the organizers) handles it. In AWSIM, the A/M button at the top left of the screen handles it.
+
+```mermaid
+flowchart LR
+    CTRL["Participant control nodes"] --> SEL
+    MAN["Participant game controller<br/>keyboard"] --> SEL
+    SEL["Control mode selector<br/>(switched by participants)"] -->|"/control/command/control_cmd<br/>/control/command/gear_cmd"| GATE
+    OPS["Real vehicle: remote SD operation<br/>AWSIM: operation of AWSIM itself"] --> GATE
+    GATE["Organizer-side switch<br/>(real vehicle: remote SD, AWSIM: A/M button)"] --> VEH["Vehicle"]
+```
+
+The autonomous and manual of the organizer-side switch do not switch between autonomous driving and manual driving. They switch whether control authority is given to or taken from the participants. Participants choose autonomous or manual with the driving mode.
+
+| Organizer-side switch | Meaning | Operation applied to the vehicle |
+| --------------------- | ------- | -------------------------------- |
+| Autonomous<br>・Real vehicle: Y button of the remote SD<br>・AWSIM: A with the A/M button | Gives control authority to the participants | ・The output of the control mode selector<br>・Participants can choose autonomous, steer-only autonomous or manual with the driving mode |
+| Manual<br>・Real vehicle: A button of the remote SD<br>・AWSIM: M with the A/M button | Takes control authority from the participants | ・Real vehicle: the remote SD operation<br>・AWSIM: the operation of AWSIM itself (keyboard, left stick of the game controller)<br>・Participant commands are not applied |
+| Steer-only autonomous<br>・Real vehicle: X button of the remote SD<br>・AWSIM: none | Takes only the control authority over the accelerator, brake and gear | ・Steering: the output of the control mode selector (the participant steering if the participant driving mode is manual)<br>・Accelerator, brake and gear: the remote SD operation |
+
+- While the organizer-side switch is manual, switching the driving mode does not change how the vehicle moves.
+- The driving mode (shown in RViz) does not reflect the organizer-side switch. Even when RViz shows `AUTONOMOUS`, autonomous commands are not sent to the vehicle while the organizer-side switch is manual. While it is steer-only autonomous, only the steering is sent.
+- The state of the organizer-side switch is published on `/vehicle/status/control_mode`. The driving mode is published on a different topic, `/control/control_mode_selector/control_mode`.
+- In AWSIM, keep the A/M button at A and switch with the driving mode. You usually do not need to combine the two stages.
+
 ## Notes
 
-- **On the real vehicle, while the organizers put the vehicle in manual mode or emergency stop, participant operations and autonomous commands are not applied to the vehicle.** This is the case even when RViz shows `AUTONOMOUS`.
+- **On the real vehicle, while the organizers put the vehicle in manual mode or emergency stop, participant operations and autonomous commands are not applied to the vehicle. While it is in steer-only autonomous, only the steering is applied.** This is the case even when RViz shows `AUTONOMOUS` (see [Relation to the organizer-side switch](#two-stage-switching)).
 - **Follow the rules for manual driving in the competition.**
 
 See [docs/spec/control-mode-selector.md](https://github.com/AutomotiveAIChallenge/aichallenge-racingkart/blob/main/docs/spec/control-mode-selector.md) in the repository for details.
